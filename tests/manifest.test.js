@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 
 describe('Manifest Configuration', () => {
-  const manifestPath = path.resolve('ext', 'manifest.json');
+  const manifestPath = path.resolve('manifest.json');
 
   it('exists and is valid JSON', () => {
     expect(fs.existsSync(manifestPath)).toBe(true);
@@ -50,12 +50,12 @@ describe('Manifest Configuration', () => {
   });
 
   it('rules.json replaces the Cookie header on youtube.com requests', () => {
-    const [rule] = JSON.parse(fs.readFileSync(path.resolve('ext', 'rules.json'), 'utf8'));
+    const [rule] = JSON.parse(fs.readFileSync(path.resolve('rules.json'), 'utf8'));
     const header = rule.action.requestHeaders[0];
     expect(rule.condition.requestDomains).toEqual(['youtube.com']);
     expect(header).toMatchObject({ header: 'cookie', operation: 'set' });
     expect(header.value).toMatch(/CONSENT=.*SOCS=/);
     expect(header.value).not.toMatch(/SAPISID|LOGIN_INFO|SID=/);
-    expect(JSON.parse(fs.readFileSync(path.resolve('ext', 'manifest.json'), 'utf8')).permissions).toContain('declarativeNetRequest');
+    expect(JSON.parse(fs.readFileSync(path.resolve('manifest.json'), 'utf8')).permissions).toContain('declarativeNetRequest');
   });
 });

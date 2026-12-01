@@ -101,7 +101,7 @@ import path from 'path';
  * @returns {Record<string, any>}
  */
 export function loadContentScript(dom) {
-  const filePath = path.resolve('ext', 'content.js');
+  const filePath = path.resolve('content.js');
   const code = fs.readFileSync(filePath, 'utf8');
   
   // Execute within JSDOM window
